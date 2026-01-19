@@ -1,0 +1,176 @@
+{
+  "window": {
+    "title": "ボタンランチャー",
+    "responsive": true,
+    "width": 800,
+    "height": 600
+  },
+  "buttons": [
+    {
+      "id": "start_btn",
+      "name": "開始",
+      "row": 0,
+      "column": 0,
+      "script": "scripts/start.py",
+      "args": ["--mode", "auto", "--timeout", "30"],
+      "enabled": true,
+      "hidden": false,
+      "execution_mode": "background",
+      "on_click": {
+        "disable_buttons": ["start_btn", "sample1_btn", "sample2_btn", "sample3_btn", "sample4_btn", "sample5_btn", "sample6_btn"],
+        "hide_buttons": ["start_btn"],
+        "show_buttons": ["stop_btn"],
+        "change_name": {
+          "stop_btn": "停止中"
+        },
+        "change_script": {
+          "stop_btn": {
+            "script": "scripts/stop.py",
+            "args": ["--force"]
+          }
+        },
+        "change_button": {
+          "start_btn": "stop_btn"
+        },
+        "on_complete": {
+          "enable_buttons": ["stop_btn"]
+        }
+      },
+      "on_other_click": {
+        "stop_btn": {
+          "enable": true,
+          "change_script": {
+            "script": "scripts/start.py",
+            "args": ["--mode", "auto", "--timeout", "30"]
+          },
+          "change_name": "開始",
+          "change_button": "start_btn",
+          "show": true
+        }
+      }
+    },
+    {
+      "id": "stop_btn",
+      "name": "停止",
+      "row": 0,
+      "column": 0,
+      "script": "scripts/stop.py",
+      "args": ["--force"],
+      "enabled": false,
+      "hidden": true,
+      "execution_mode": "background",
+      "on_click": {
+        "disable_buttons": ["stop_btn"],
+        "hide_buttons": ["stop_btn"],
+        "show_buttons": ["start_btn"],
+        "change_name": {
+          "start_btn": "開始"
+        },
+        "change_script": {
+          "start_btn": {
+            "script": "scripts/start.py",
+            "args": ["--mode", "auto", "--timeout", "30"]
+          }
+        },
+        "change_button": {
+          "stop_btn": "start_btn"
+        },
+        "on_complete": {
+          "enable_buttons": ["start_btn", "sample1_btn", "sample2_btn", "sample3_btn", "sample4_btn", "sample5_btn", "sample6_btn"]
+        }
+      }
+    },
+    {
+      "id": "sample1_btn",
+      "name": "サンプル1",
+      "row": 1,
+      "column": 0,
+      "script": "scripts/sample1.py",
+      "args": [],
+      "enabled": true,
+      "hidden": false,
+      "execution_mode": "background",
+      "on_click": {}
+    },
+    {
+      "id": "sample2_btn",
+      "name": "サンプル2",
+      "row": 1,
+      "column": 1,
+      "script": "scripts/sample2.py",
+      "args": ["--verbose"],
+      "enabled": true,
+      "hidden": false,
+      "execution_mode": "sync",
+      "on_click": {}
+    },
+    {
+      "id": "sample3_btn",
+      "name": "サンプル3",
+      "row": 2,
+      "column": 0,
+      "script": "scripts/sample3.py",
+      "args": ["--output", "result.txt"],
+      "enabled": true,
+      "hidden": false,
+      "execution_mode": "background",
+      "on_click": {
+        "disable_buttons": ["sample3_btn"],
+        "on_complete": {
+          "enable_buttons": ["sample3_btn"]
+        }
+      }
+    },
+    {
+      "id": "sample4_btn",
+      "name": "グレーアウトテスト1",
+      "row": 2,
+      "column": 1,
+      "script": "scripts/sample4.py",
+      "args": [],
+      "enabled": true,
+      "hidden": false,
+      "execution_mode": "background",
+      "on_click": {
+        "disable_buttons": ["sample1_btn", "sample2_btn", "sample3_btn", "sample5_btn", "sample6_btn"],
+        "on_complete": {
+          "enable_buttons": ["sample1_btn", "sample2_btn", "sample3_btn", "sample5_btn", "sample6_btn"]
+        }
+      }
+    },
+    {
+      "id": "sample5_btn",
+      "name": "グレーアウトテスト2",
+      "row": 3,
+      "column": 0,
+      "script": "scripts/sample5.py",
+      "args": [],
+      "enabled": true,
+      "hidden": false,
+      "execution_mode": "background",
+      "on_click": {
+        "disable_buttons": ["sample1_btn", "sample2_btn", "sample3_btn", "sample4_btn", "sample6_btn"],
+        "on_complete": {
+          "enable_buttons": ["sample1_btn", "sample2_btn", "sample3_btn", "sample4_btn", "sample6_btn"]
+        }
+      }
+    },
+    {
+      "id": "sample6_btn",
+      "name": "グレーアウトテスト3",
+      "row": 3,
+      "column": 1,
+      "script": "scripts/sample6.py",
+      "args": [],
+      "enabled": true,
+      "hidden": false,
+      "execution_mode": "background",
+      "on_click": {
+        "disable_buttons": ["sample1_btn", "sample2_btn", "sample3_btn", "sample4_btn", "sample5_btn"],
+        "on_complete": {
+          "enable_buttons": ["sample1_btn", "sample2_btn", "sample3_btn", "sample4_btn", "sample5_btn"]
+        }
+      }
+    }
+  ]
+}
